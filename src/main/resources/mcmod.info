@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "badlionport",
+    "name": "Badlion Client Port",
+    "description": "A Forge 1.8.9 adaptation project based on the Badlion Client source reference.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": ["lukrshers-lgtm"],
+    "clientSideOnly": true,
+    "acceptedMinecraftVersions": "[1.8.9]"
+  }
+]
