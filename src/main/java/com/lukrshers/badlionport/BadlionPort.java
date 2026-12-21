@@ -14,7 +14,7 @@ import org.lwjgl.input.Keyboard;
 @Mod(
     modid = BadlionPort.MOD_ID,
     name = "Badlion Client Port",
-    version = "0.1.0",
+    version = "0.2.0",
     acceptedMinecraftVersions = "[1.8.9]",
     clientSideOnly = true
 )
@@ -28,6 +28,7 @@ public class BadlionPort {
     public void init(FMLInitializationEvent event) {
         ClientRegistry.registerKeyBinding(OPEN_MENU);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(this);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new BadlionHud());
     }
 
     @SubscribeEvent
