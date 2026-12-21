@@ -110,8 +110,8 @@ class BadlionPauseMenu extends GuiScreen {
     protected void actionPerformed(GuiButton button) throws IOException {
         switch (button.id) {
             case 0: mc.displayGuiScreen(null); break;
-            case 1: mc.displayGuiScreen(new net.minecraft.client.gui.GuiAchievements(this, mc.thePlayer.getStatFileWriter())); break;
-            case 2: mc.displayGuiScreen(new net.minecraft.client.gui.GuiStats(this, mc.thePlayer.getStatFileWriter())); break;
+            case 1: mc.displayGuiScreen(new GuiAchievements(this, mc.thePlayer.getStatFileWriter())); break;
+            case 2: mc.displayGuiScreen(new GuiStats(this, mc.thePlayer.getStatFileWriter())); break;
             case 3: mc.displayGuiScreen(new GuiOptions(this, mc.gameSettings)); break;
             case 4:
                 if (mc.theWorld != null) mc.theWorld.sendQuittingDisconnectingPacket();
