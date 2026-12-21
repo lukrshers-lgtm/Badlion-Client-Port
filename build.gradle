@@ -14,8 +14,6 @@ version = "0.1.0"
 group = "com.lukrshers.badlionport"
 archivesBaseName = "BadlionClientPort"
 
-sourceSets.main.resources.srcDir("assets")
-
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
 
@@ -26,6 +24,7 @@ minecraft {
 }
 
 processResources {
+    from("assets") { into "assets" }
     inputs.property "version", project.version
     inputs.property "mcversion", "1.8.9"
 
