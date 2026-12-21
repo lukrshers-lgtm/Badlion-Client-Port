@@ -4,20 +4,19 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import java.io.IOException;
 
+/**
+ * Forge-native settings screen for the first adapted HUD modules.
+ */
 public class BadlionMenuScreen extends GuiScreen {
-    private boolean coordinatesEnabled = true;
-    private boolean keystrokesEnabled = true;
-    private boolean fpsEnabled = true;
-
     @Override
     public void initGui() {
         buttonList.clear();
         int center = width / 2;
-        int top = height / 2 - 35;
+        int top = height / 2 - 42;
 
-        buttonList.add(new GuiButton(0, center - 100, top, 200, 20, label("Coordinates", coordinatesEnabled)));
-        buttonList.add(new GuiButton(1, center - 100, top + 25, 200, 20, label("Keystrokes", keystrokesEnabled)));
-        buttonList.add(new GuiButton(2, center - 100, top + 50, 200, 20, label("FPS", fpsEnabled)));
+        buttonList.add(new GuiButton(0, center - 100, top, 200, 20, label("Show FPS", BadlionHud.fpsEnabled)));
+        buttonList.add(new GuiButton(1, center - 100, top + 25, 200, 20, label("Coordinates", BadlionHud.coordinatesEnabled)));
+        buttonList.add(new GuiButton(2, center - 100, top + 50, 200, 20, label("Keystrokes", BadlionHud.keystrokesEnabled)));
         buttonList.add(new GuiButton(3, center - 100, top + 85, 200, 20, "Close"));
     }
 
@@ -28,20 +27,11 @@ public class BadlionMenuScreen extends GuiScreen {
     @Override
     protected void actionPerformed(GuiButton button) throws IOException {
         switch (button.id) {
-            case 0:
-                coordinatesEnabled = !coordinatesEnabled;
-                break;
-            case 1:
-                keystrokesEnabled = !keystrokesEnabled;
-                break;
-            case 2:
-                fpsEnabled = !fpsEnabled;
-                break;
-            case 3:
-                mc.displayGuiScreen(null);
-                return;
-            default:
-                return;
+            case 0: BadlionHud.fpsEnabled = !BadlionHud.fpsEnabled; break;
+            case 1: BadlionHud.coordinatesEnabled = !BadlionHud.coordinatesEnabled; break;
+            case 2: BadlionHud.keystrokesEnabled = !BadlionHud.keystrokesEnabled; break;
+            case 3: mc.displayGuiScreen(null); return;
+            default: return;
         }
         initGui();
     }
