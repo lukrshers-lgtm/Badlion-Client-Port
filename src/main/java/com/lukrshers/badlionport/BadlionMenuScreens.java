@@ -7,8 +7,8 @@ import net.minecraft.client.gui.GuiMultiplayer;
 import net.minecraft.client.gui.GuiOptions;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiSelectWorld;
-import net.minecraft.client.gui.GuiYesNo;
-import net.minecraft.client.gui.GuiYesNoCallback;
+import net.minecraft.client.gui.achievement.GuiAchievements;
+import net.minecraft.client.gui.achievement.GuiStats;
 import net.minecraft.util.ResourceLocation;
 
 import java.io.IOException;
@@ -61,10 +61,7 @@ class BadlionHomeMenu extends GuiScreen {
         }
     }
 
-    @Override
-    public void on目() { }
-
-    @Override
+@Override
     public boolean doesGuiPauseGame() { return false; }
 }
 
