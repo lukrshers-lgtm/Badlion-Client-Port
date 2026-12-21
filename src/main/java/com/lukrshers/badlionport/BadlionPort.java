@@ -1,8 +1,10 @@
 package com.lukrshers.badlionport;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.settings.KeyBinding;
-import net.minecraftforge.client.ClientCommandHandler;
+import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraft.client.gui.GuiIngameMenu;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
@@ -10,9 +12,10 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.InputEvent;
+import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 
-@Mod(modid = BadlionPort.MODID, name = "Badlion Client Port", version = "0.1.1", clientSideOnly = true)
+@Mod(modid = BadlionPort.MODID, name = "Badlion Client Port", version = "0.2.0", clientSideOnly = true)
 public class BadlionPort {
     public static final String MODID = "badlionport";
     private static final Minecraft MC = Minecraft.getMinecraft();
@@ -27,6 +30,15 @@ public class BadlionPort {
     public void init(FMLInitializationEvent event) {
         ClientRegistry.registerKeyBinding(OPEN_MENU);
         MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    @SubscribeEvent
+    public void onGuiOpen(GuiOpenEvent event) {
+        if (event.gui instanceof GuiMainMenu) {
+            event.gui = new BadlionHomeMenu();
+        } else if (event.gui instanceof GuiIngameMenu) {
+            event.gui = new BadlionPauseMenu();
+        }
     }
 
     @SubscribeEvent
