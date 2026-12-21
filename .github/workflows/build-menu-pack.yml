@@ -1,0 +1,39 @@
+name: Build Badlion Main Menu Texture Pack
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-menu-pack.yml"
+      - "assets/minecraft/textures/menu/home/**"
+      - "assets/minecraft/textures/menu/esc/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Assemble Minecraft 1.8.9 resource pack
+        run: |
+          mkdir -p Badlion-Menu-1.8.9/assets/minecraft/textures/menu
+          cp -R assets/minecraft/textures/menu/home Badlion-Menu-1.8.9/assets/minecraft/textures/menu/
+          cp -R assets/minecraft/textures/menu/esc Badlion-Menu-1.8.9/assets/minecraft/textures/menu/
+          cat > Badlion-Menu-1.8.9/pack.mcmeta <<'EOF'
+          {
+            "pack": {
+              "pack_format": 1,
+              "description": "Badlion Main Menu + Escape Menu (1.8.9)"
+            }
+          }
+          EOF
+          cd Badlion-Menu-1.8.9
+          zip -r ../Badlion-Menu-1.8.9.zip .
+
+      - name: Upload texture pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: Badlion-Menu-1.8.9
+          path: Badlion-Menu-1.8.9.zip
+          if-no-files-found: error
